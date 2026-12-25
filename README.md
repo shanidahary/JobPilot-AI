@@ -96,7 +96,7 @@ backend/
 ├── app/
 │   ├── main.py          # FastAPI app
 │   ├── core/            # settings and database engine
-│   └── jobs/            # jobs module (SQLAlchemy model)
+│   └── jobs/            # jobs module (SQLAlchemy model, Pydantic schemas)
 ├── alembic/             # database migrations
 └── tests/
 docker-compose.yml       # PostgreSQL for local development
