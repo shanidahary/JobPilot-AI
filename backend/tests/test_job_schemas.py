@@ -1,4 +1,5 @@
-# Unit tests: only Pydantic, no database needed.
+"""Unit tests for the job schemas: only Pydantic, no database needed."""
+
 import pytest
 from pydantic import ValidationError
 

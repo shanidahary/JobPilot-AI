@@ -1,4 +1,5 @@
-# Integration test: needs PostgreSQL running (docker compose up -d).
+"""Integration test: needs PostgreSQL running (docker compose up -d)."""
+
 from app.core.database import check_db_connection
 
 

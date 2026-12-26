@@ -1,8 +1,13 @@
+"""Pydantic schemas: the API contract for jobs (what clients send and what they get back).
+
+Kept separate from the SQLAlchemy model, because the API and the table change for different reasons.
+"""
+
 import uuid
 from datetime import datetime
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 # The only values allowed for seniority. Pydantic rejects anything else with a 422 error.
 Seniority = Literal["intern", "junior", "mid", "senior", "lead"]
@@ -46,6 +51,15 @@ class JobUpdate(BaseModel):
     source_url: str | None = Field(default=None, max_length=500)
     posted_at: datetime | None = None
     is_active: bool | None = None
+
+    # Runs only for fields that were sent (not for missing ones, which keep the default None).
+    @field_validator("title", "company", "description", "is_active")
+    @classmethod
+    def reject_null(cls, value: object) -> object:
+        """These columns are NOT NULL in the DB: they may be left out, but not sent as null."""
+        if value is None:
+            raise ValueError("cannot be null")
+        return value
 
 
 class JobRead(JobBase):
